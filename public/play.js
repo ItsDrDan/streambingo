@@ -1,5 +1,6 @@
 import { $, el, ball, shape, shapeCycle, store, connect, party, names, newWins, newRage, shapesOf, countdown, patName, plural } from './ui.js';
 import { active, setSaved, marked, status, letter, FREE, LETTERS } from './bingo.js';
+import { board, paint } from './board.js';
 import { setLook, isValora, STAMPS, rain, rigged, loadMad, MAD } from './valora.js';
 const code = location.pathname.split('/')[1].toLowerCase(), KEY = 'me.' + code;
 setLook(code);
@@ -20,7 +21,7 @@ function got(m) {
   if (m.t === 'me') { const fresh = !me.card || me.card.join() !== m.card.join(); me = m; if (fresh || !store.get(KEY)?.daubs) daubs = new Set(); else daubs = new Set(store.get(KEY).daubs); me.seen = store.get(KEY)?.seen; if (fresh) { $('#over').hidden = true; } save(); card(); show(true); $('#who').textContent = m.n; return; }
   if (m.t === 'won') {
     myWin = m; const k = m.g + '.' + m.r; if (me.seen === k) return; me.seen = k; save(); // also catches a win that landed while the phone was locked
-    $('#overp').textContent = (m.pn || patName(m.p)) + ' on ball ' + m.c + (m.tie ? ', shared with ' + plural(m.tie, 'other player') : ''); $('#over').hidden = false; $('#overx').focus(); navigator.vibrate?.([80, 60, 80, 60, 200]); party(true); if (isValora()) rain($('#over'), 18); return;
+    openNums(false); $('#overp').textContent = (m.pn || patName(m.p)) + ' on ball ' + m.c + (m.tie ? ', shared with ' + plural(m.tie, 'other player') : ''); $('#over').hidden = false; $('#overx').focus(); navigator.vibrate?.([80, 60, 80, 60, 200]); party(true); if (isValora()) rain($('#over'), 18); return;
   }
   if (m.t === 'no') {
     const b = $('#shout'), end = Date.now() + m.wait; b.disabled = true; clearInterval(b._t); const tick = () => { const left = Math.ceil((end - Date.now()) / 1000); if (left > 0) b.textContent = 'Wait ' + left; else { clearInterval(b._t); b.disabled = false; b.textContent = 'BINGO!'; } }; tick(); b._t = setInterval(tick, 200); $('#shout').classList.add('no'); setTimeout(() => $('#shout').classList.remove('no'), 500); return toast('Not a bingo yet. Only called numbers you marked count.'); }
@@ -44,6 +45,7 @@ function tap(n, b) {
   save(); draw();
 }
 function draw() {
+  nums();
   if (!me.card) return;
   const tapMode = s.mode === 'tap', pats = active(s.pats, s.custom), playing = s.phase !== 'lobby';
   const called = new Set(s.calls), mine = tapMode ? new Set([...daubs].filter(n => called.has(n))) : called;
@@ -92,11 +94,20 @@ function draw() {
 function stamp(k) { store.set('stamp', k); $('#card').style.setProperty('--stamp', 'var(--' + k + ')'); $('#stamps').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); }
 STAMPS.forEach(([k, n]) => { const b = el('button'); b.dataset.k = k; b.style.backgroundImage = 'var(--' + k + ')'; b.setAttribute('aria-label', n); b.title = n; b.onclick = () => { stamp(k); openStamps(false); }; $('#stamps').append(b); });
 const openStamps = on => { $('#stamps').hidden = !on; $('#stampb').setAttribute('aria-expanded', on); };
-$('#stampb').onclick = () => openStamps($('#stamps').hidden);
+$('#stampb').onclick = () => { openNums(false); openStamps($('#stamps').hidden); };
 stamp(STAMPS.some(q => q[0] === store.get('stamp')) ? store.get('stamp') : 'gumgum');
 $('#ragex').onclick = () => $('#rage').hidden = true;
 $('#shout').onclick = () => { if (!net.send({ t: 'bingo', marks: [...daubs] })) toast('Reconnecting. Press it again in a moment.'); };
 $('#overx').onclick = () => { $('#over').hidden = true; };
 function toast(t) { $('#toast').textContent = t; $('#toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('#toast').hidden = true, 5000); }
 $('#goal').onclick = () => s && toast('Win with: ' + active(s.pats, s.custom).map(p => p.name + ' (' + p.how.toLowerCase() + ')').join(', or '));
-$('#all').onclick = () => s && toast(s.calls.length ? s.calls.slice().sort((a, b) => a - b).map(n => letter(n) + n).join('  ') : 'No numbers called yet.');
+/* all 75 numbers, called ones lit. Closes with the same link, the X, Escape or a tap anywhere else */
+board($('#board'));
+function openNums(on) { $('#nums').hidden = !on; $('#all').setAttribute('aria-expanded', on); $('#all').textContent = on ? 'Hide numbers' : 'All numbers'; if (on) { $('#toast').hidden = true; place(); nums(); } }
+function place() { const a = $('.play').getBoundingClientRect(), f = $('#foot').getBoundingClientRect(); $('#nums').style.bottom = a.bottom - f.top + 4 + 'px'; $('#nums').style.setProperty('--room', f.top - Math.max(0, a.top) + 'px'); } // sits right above the links
+addEventListener('resize', () => { if (!$('#nums').hidden) place(); });
+function nums() { if ($('#nums').hidden || !s) return; paint($('#board'), s.calls); $('#numc').textContent = s.calls.length ? s.calls.length + ' of 75 called' : 'No numbers called yet'; }
+$('#all').onclick = () => { openStamps(false); openNums($('#nums').hidden); };
+$('#numx').onclick = () => { openNums(false); $('#all').focus(); };
+document.addEventListener('click', e => { if (!$('#nums').hidden && !e.target.closest('#nums,#all')) { openNums(false); e.preventDefault(); e.stopPropagation(); } }, true); // that tap only closes, it never marks a square
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openNums(false); });

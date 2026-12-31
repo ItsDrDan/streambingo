@@ -10,7 +10,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 .field{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px}
 .quiet{color:var(--soft);font-size:15px}.err{color:#ffc2b8;font-weight:600;min-height:1.4em}
 .ball{--s:64px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,var(--paper) 0 57%,transparent 58%),var(--c,var(--line));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);flex:none;line-height:1}
-.ball b{font-size:calc(var(--s)*.17);font-weight:700}.ball span{font-family:var(--big);font-size:calc(var(--s)*.33)}
+.ball b{font-size:calc(var(--s)*.25);font-weight:800}.old .ball b{font-size:calc(var(--s)*.29)}.ball span{font-family:var(--big);font-size:calc(var(--s)*.33)}
 .lB{--c:var(--B)}.lI{--c:var(--I)}.lN{--c:var(--N)}.lG{--c:var(--G)}.lO{--c:var(--O)}
 .ball.none{background:none;border:3px dashed var(--line)}
 .shape{width:100%;display:block}.shape rect{fill:var(--line)}.shape rect.on{fill:var(--dab)}
@@ -132,3 +132,8 @@ html[data-look=valora].bar{background:transparent}[data-look=valora].bar body::b
 @keyframes rigb{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}@keyframes rigi{from{transform:translateX(105vw)}to{transform:translateX(-110%)}}
 .show~.rigged b{top:77%;font-size:min(11vw,19vh)}
 @media (prefers-reduced-motion:reduce){.rigged b{animation:none;transform:none;left:0;right:0;text-align:center;font-size:clamp(40px,14vw,120px)}}
+/* phone: all 75 numbers */
+.nums{position:absolute;left:10px;right:10px;bottom:58px;z-index:4;background:var(--felt2);border:2px solid var(--sun);border-radius:14px;padding:6px 10px 10px;box-shadow:0 8px 30px #0008}
+.numh{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding-left:4px}.numh button{background:none;border:0;color:var(--paper);font-size:20px;width:46px;height:44px;margin-right:-8px}
+.nums .board{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(16,min(29px,calc((var(--room,500px) - 126px)/16)));grid-auto-flow:column;gap:3px}.nums .board>*{aspect-ratio:auto;font-size:16px;font-weight:700;background-color:var(--felt)}.nums .board b,.nums .board .on{background:var(--c)}
+@media (orientation:landscape) and (max-height:520px){.nums .board{grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(5,min(34px,calc((var(--room,250px) - 88px)/5)));grid-auto-flow:row}}
