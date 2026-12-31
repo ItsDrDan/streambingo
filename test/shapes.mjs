@@ -15,7 +15,7 @@ await goal(p, '#picn', 'Top corners'); await goal(show, '#goal', 'Top corners');
 await make('Low corners', [20, 24]); assert.equal(await h.locator('.saved').count(), 2); await goal(show, '#goal', 'Top corners or Low corners'); await goal(p, '#picn', '2 shapes');
 await make('Bottoms', [20, 24]); assert.equal(await h.locator('.saved').count(), 2, 'same squares only rename'); await goal(show, '#goal', 'Top corners or Bottoms');
 if (shots) { await h.screenshot({ path: shots + 'host.png', fullPage: true }); await p.screenshot({ path: shots + 'phone.png' }); await show.screenshot({ path: shots + 'show.png' }); }
-await h.click('#main'); for (let i = 0; i < 76 && await h.locator('#won').isHidden(); i++) { await h.click('#main:not([disabled])'); await h.waitForTimeout(25); }
+await h.click('#main'); await h.waitForFunction(() => document.querySelector('#main').textContent === 'Call the first number'); for (let i = 0; i < 76 && await h.locator('#won').isHidden(); i++) { const was = await h.locator('#tip').innerText(); await h.click('#main'); await h.waitForFunction(t => document.querySelector('#tip').textContent !== t, was); } // wait for each number, so it also works on a distant server
 await p.waitForFunction(() => /^(Top corners|Bottoms) on ball/.test(document.querySelector('#overp').textContent)); await h.waitForFunction(() => /(Top corners|Bottoms), \d+ number/.test(document.querySelector('#log').textContent));
 assert((await h.locator('.saved small').allInnerTexts()).some(t => /have it/.test(t)), 'counts who has it');
 await h.locator('.saved .del').first().click(); await h.locator('.saved .del').first().click(); await h.waitForSelector('text=This round is using that shape'); assert.equal(await h.locator('.saved').count(), 2);
