@@ -5,7 +5,21 @@
   "description": "Bingo for a Twitch stream. Viewers open a link, type a name and get their own card on their phone; the host calls numbers and picks winning shapes.",
   "display": false,
   "provides": [
-    { "what": "Live room for thousands of phones on Cloudflare's free plan (Worker + Durable Object that sleeps between messages): host key, saved players, reconnect, timed automatic turns", "where": "src/worker.js, connect() in public/ui.js", "use": "For a live game with more people than the Class Game's 100 connections. Copy Room and connect(); replace the bingo rules" },
-    { "what": "Bingo rules: unique cards, 23 shapes plus drawn ones, and how far a card is from winning", "where": "public/bingo.js", "use": "import { makeCard, active, marked, status } from './bingo.js'" }
-  ]
+    {
+      "what": "Live room for thousands of phones on Cloudflare's free plan (Worker + Durable Object that sleeps between messages): host key, saved players, reconnect, timed automatic turns",
+      "where": "src/worker.js, connect() in public/ui.js",
+      "use": "For a live game with more people than the Class Game's 100 connections. Copy Room and connect(); replace the bingo rules"
+    },
+    {
+      "what": "Bingo rules: unique cards, 23 shapes plus drawn ones, and how far a card is from winning",
+      "where": "public/bingo.js",
+      "use": "import { makeCard, active, marked, status } from './bingo.js'"
+    },
+    {
+      "what": "Setup page with a Deploy to Cloudflare button and a form that turns an address into ready-to-copy stream links and chat commands",
+      "where": "docs/index.html",
+      "use": "Pattern for giving a friend their own copy of a Worker game"
+    }
+  ],
+  "url": "https://stream-bingo.kvk-signup-bot.workers.dev/"
 }

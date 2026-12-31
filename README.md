@@ -6,7 +6,8 @@ Bingo for a Twitch stream. Viewers open one link, type a name and get their own 
 - The server (`src/worker.js`) makes the cards, draws the numbers and checks every win. Rules and shapes are in `public/bingo.js`.
 - Looks: Bingo hall and ValoraPlays (`public/valora.js`; emotes load from Twitch and BetterTTV, no copies here).
 - A player who leaves stays in play for 3 minutes, so a locked phone does not lose. A late card never starts closer than the typical player.
-- `src/namefilter.js` is a copy of `finalexam/assets/namefilter.js`: when this is published, add it to `catalog/shared-files.json`.
+- `src/namefilter.js` is a copy of the Class Game name filter (`ItsDrDan/finalexam`, `assets/namefilter.js`).
 
-Run it: `../kvk/bot/node_modules/.bin/wrangler dev --port 8799`. Test it: `node test/run.mjs 300` and `node test/auto.mjs 20`.
-Publish (only with Dr. Dan's OK): `wrangler deploy`.
+**Put it on your own free Cloudflare account:** https://itsdrdan.github.io/streambingo/ (`docs/index.html`).
+
+Run it: `npm install`, then `npm run dev`. Test it while it runs: `node test/run.mjs 300`, `node test/auto.mjs 20`, `node test/ui.mjs` (needs Playwright). Publish: `npm run deploy`.
