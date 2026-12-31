@@ -97,3 +97,12 @@ html[data-look=valora].bar{background:transparent}[data-look=valora].bar body::b
 .foot>*{white-space:nowrap}.foot span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:350px){.now .ball{--s:70px}.crowd{min-height:0}}
 @media (orientation:portrait){.play:has(#shout:not([hidden])) .card{max-width:min(100%,calc(100dvh - 385px))}.shout{min-height:54px;font-size:25px}.crowd{min-height:22px}}
+.foot button{font-size:18px;font-weight:700;min-height:46px;padding:4px 6px;color:var(--paper)}
+@media (max-width:350px){.foot button{font-size:17px}}
+@media (orientation:portrait) and (max-height:620px){.play{gap:6px;padding-top:6px;padding-bottom:4px}.now .ball{--s:58px}.now .old .ball{--s:36px}.now .goal{width:42px}.goal small{font-size:11px;margin-top:1px;line-height:1.1}.say{padding:6px 10px;font-size:16px;min-height:36px}.crowd{min-height:20px;font-size:14px}.shout{min-height:46px;font-size:22px;padding:4px}
+.card{min-width:0;max-width:min(100%,calc(100dvh - 235px))}.play:has(#shout:not([hidden])) .card{max-width:min(100%,calc(100dvh - 290px))}.card .hd{font-size:20px}}
+@media (orientation:landscape) and (max-height:520px){.play{gap:6px 14px}.now .ball{--s:64px}.now .goal{width:46px}.crowd{min-height:20px}.shout{min-height:50px}}
+/* Safari keeps the old square height when the card shrinks, which pushed the last column out: size squares from their width only */
+.card{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;align-items:start}.card .sq{width:100%;height:auto;min-width:0;min-height:0}
+/* the stamp picker opens over the card's lower edge, so nothing moves */
+.play{position:relative}.stamps{position:absolute;left:10px;right:10px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:3;background:var(--felt2);border:2px solid var(--sun);border-radius:14px;padding:8px}
