@@ -28,7 +28,7 @@ details{border-top:1px solid #8f56c6;padding:11px 0}summary{cursor:pointer;font-
 <section><h2>1. Press the button</h2>
 <p><a class="btn" id="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/ItsDrDan/streambingo" target="_blank" rel="noopener">Deploy to Cloudflare</a></p>
 <ol><li>Sign in to Cloudflare. Under <b>Git account</b>, connect your GitHub. Cloudflare keeps your copy of the game there.</li>
-<li>If you land on a different Cloudflare page, come back here and press the button again.</li>
+<li>You should see a form with the project's name on it. If Cloudflare shows you its home page instead, come back here and press the button again now that you're signed in.</li>
 <li>Change the Worker (or project) name to <code>bingo</code>, so your address is short. Leave everything else as it is.</li>
 <li>Press the deploy button at the bottom and wait until it says it worked.</li></ol></section>
 
@@ -40,7 +40,8 @@ details{border-top:1px solid #8f56c6;padding:11px 0}summary{cursor:pointer;font-
 
 <section><h2>3. Make your room</h2>
 <ol><li>On the start page, type your channel name under <b>Host</b> and press <b>Make my room</b>. A room name with <b>valora</b> in it starts in the ValoraPlays look.</li>
-<li>Press <b>Copy private host link</b> and save it somewhere safe. It's the only way to run the room from another browser. Anyone who has it can run your game, so keep it off stream.</li></ol></section>
+<li>Press <b>Copy private host link</b> and save it somewhere safe. It's the only way to run the room from another browser. Anyone who has it can run your game, so keep it off stream.</li>
+<li>Lost it, and your browser no longer knows you're the host? Make a new room with a slightly different name, like <code>valoraplays2</code>, and share its new link.</li></ol></section>
 
 <section><h2>4. Get your links</h2>
 <p>Type your address and room name to get everything ready to copy.</p>
@@ -53,11 +54,16 @@ details{border-top:1px solid #8f56c6;padding:11px 0}summary{cursor:pointer;font-
 <li>Paste the full screen link with width <code>1920</code> and height <code>1080</code>, or the bottom bar link with width <code>1920</code> and height <code>240</code>.</li>
 <li>For the game's sounds, tick <b>Control audio via OBS</b> and check the level in the mixer. For no sounds, add <code>?mute</code> to the full screen link or <code>&amp;mute</code> to the bar link.</li></ol></section>
 
+<section><h2>6. Play a practice game</h2>
+<ol><li>Open your viewer link on your phone and join with any name.</li>
+<li>With OBS open, start a game and call numbers until you win. Check that you can see the numbers and hear the sounds.</li>
+<li>Press <b>New game, new cards</b>, then <b>Clear list</b> under Winners. You're ready for a real stream.</li></ol></section>
+
 <section><h2>Good to know</h2>
 <details><summary>What does it cost?</summary><p>Nothing on Cloudflare's free plan. The allowance is 100,000 requests a day, and a 3-hour stream with 300 viewers should use about 9,000. If it ever runs out, the game stops until midnight UTC. The free plan doesn't charge you.</p></details>
-<details><summary>What does it save about my viewers?</summary><p>The name they type and their bingo card. There are no accounts, emails or passwords.</p></details>
-<details><summary>How do I run a game?</summary><p>Open the host page, pick one or more winning shapes, press <b>Start the game</b>, then call numbers by hand or on a timer. After a win, play another round on the same cards or deal new ones.</p></details>
-<details><summary>Can somebody cheat?</summary><p>The game makes the cards, draws the numbers and checks every win, so a phone can't fake a bingo. Somebody could still get a second card by joining from another browser. You can remove any player from the host page.</p></details>
+<details><summary>What does it save about my viewers?</summary><p>The name they type, their bingo card, their wins, and a random code for their browser that keeps removed players out. There are no accounts, emails or passwords.</p></details>
+<details><summary>How do I run a game?</summary><p>Open the host page, pick one or more winning shapes, press <b>Start the game</b>, then call numbers by hand or on a timer. After a win, play another round on the same cards or deal new ones.</p><p>To make your own shape, pick <b>Draw a shape</b>, tap the squares, give it a name and press <b>Save shape</b>. It stays in your room for later games, up to 24 shapes.</p><p><b>#rigged</b> starts switched on in the ValoraPlays look. When somebody else wins, #rigged and flying tables cross the losing players' phones. You can turn it off on the host page.</p><p><b>Rosie Rage</b> is a switch on the host page. Turn it on, and the stream shows a rage screen when Rosie or CalamityRosie loses 3, 5 or 7 rounds in a row. Press <b>Try it now</b> to see it.</p></details>
+<details><summary>Can somebody cheat?</summary><p>The game makes the cards, draws the numbers and checks every win, so a phone can't fake a bingo. Somebody could still get a second card by joining from another browser. You can remove any player from the host page, and <b>Lock room</b> stops new people from joining.</p></details>
 <details><summary>How do I get updates?</summary><p>Your copy stays as it is until somebody updates it. If Dr. Dan adds something new, ask him how to get it.</p></details>
 <details><summary>How do I take it down?</summary><p>In Cloudflare, open <b>Workers &amp; Pages</b>, open the bingo project, go to <b>Settings</b> and delete it.</p></details></section>
 </main>

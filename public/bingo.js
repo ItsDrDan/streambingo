@@ -53,13 +53,16 @@ export const PATTERNS = [
   P('merlin', 'Merlin', 'Valora', [draw('X...X' + 'XX.XX' + 'X.X.X' + 'XXXXX' + '.XXX.')], 'A very suspicious cat'),
   P('harlow', 'Harlow', 'Valora', [draw('X...X' + 'XX.XX' + '.XXX.' + '..X..' + '.X.X.')], 'A crow in flight')
 ];
-export function active(ids, custom) { // the chosen patterns, including one the host drew
-  return ids.map(id => id === 'custom' ? P('custom', 'Custom shape', 'Custom', [custom | 0], 'Drawn by the host') : PATTERNS.find(p => p.id === id)).filter(p => p && p.masks[0]);
+let SAVED = []; // the host's saved shapes, in the browser only. The server passes its own list, because one server can hold many rooms
+export const setSaved = list => { SAVED = list || []; };
+export const savedShape = x => P(x.id, x.n, 'Saved', [x.m], 'A shape the host saved');
+export function active(ids, custom, saved = SAVED) { // the chosen patterns, including one the host drew
+  return ids.map(id => id === 'custom' ? P('custom', 'Custom shape', 'Custom', [custom | 0], 'Drawn by the host') : PATTERNS.find(p => p.id === id) || saved.filter(x => x.id === id).map(savedShape)[0]).filter(p => p && p.masks[0]);
 }
-export function cleanPatterns(ids, custom) {
+export function cleanPatterns(ids, custom, saved = []) {
   custom = (Number(custom) | 0) & ALL;
   const ok = new Set(PATTERNS.map(p => p.id));
-  const out = [...new Set(Array.isArray(ids) ? ids : [])].filter(i => ok.has(i) || i === 'custom' && custom & ~FREE);
+  const out = [...new Set(Array.isArray(ids) ? ids : [])].filter(i => ok.has(i) || saved.some(x => x.id === i) || i === 'custom' && custom & ~FREE);
   return { pats: out.length ? out : ['line'], custom };
 }
 const bits = m => { let n = 0; while (m) { m &= m - 1; n++; } return n; };

@@ -11,17 +11,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>if(new URLSearchParams(location.search).has('bar'))document.documentElement.classList.add('bar')</script>
-<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
-<script src="https://itsdrdan.github.io/finalexam/assets/qrcode.js" defer></script>
+<script src="/party.v1.js" defer></script>
+<script src="/qrcode.js" defer></script>
 </head>
 <body>
 <main class="show">
-  <div class="left"><div id="ball"></div><div class="old" id="old"></div></div>
+  <div class="join1" id="join1"><span id="joint">Get your own card:</span> <b class="link" id="link"></b></div>
+  <div class="left"><div id="ball"></div><div class="old" id="old"></div><div class="cd" id="cd" hidden><i></i></div></div>
   <div class="mid"><div class="board" id="board"></div></div>
-  <div class="right"><div class="pic" id="pic"></div><h2 id="goal"></h2><div id="how"></div><div class="qr" id="qr"></div><div>Play at<div class="link" id="link"></div></div></div>
+  <div class="right"><div class="pic" id="pic"></div><h2 id="goal"></h2><div id="how"></div><div class="qr" id="qr"></div></div>
   <div class="gum" id="gum" aria-hidden="true"><i class="head"></i><i class="tum"></i><i class="bum"></i><span id="gumt"></span></div>
   <div class="tick" role="status"><span id="t1"></span><span id="t2"></span></div>
-  <div class="over" id="over" hidden><h2>BINGO!</h2><p id="overp"></p></div>
+  <div class="over rage" id="rage" hidden><h2>ROSIE RAGE!</h2><p class="who"><b id="ragen"></b><span id="ragep"></span></p></div>
+  <div class="over" id="over" hidden><h2>BINGO!</h2><p class="who"><b id="overn"></b><span id="overp"></span></p></div>
 </main>
 <script type="module" src="/show.js"></script>
 </body>
