@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3f37">
+<meta name="robots" content="noindex">
+<title>Bingo card</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+</head>
+<body>
+<main class="play">
+  <form class="join" id="join" hidden>
+    <h1>Get your bingo card</h1>
+    <p id="where"></p>
+    <input class="field" id="name" aria-label="Your Twitch name" placeholder="Your Twitch name" maxlength="25" autocapitalize="none" autocomplete="nickname" spellcheck="false" required>
+    <button class="btn go">Get my card</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="quiet">No account or app. If you win, your name shows on the stream.</p>
+  </form>
+  <section class="now" id="now" hidden aria-label="Numbers called"><div id="ball"></div><div class="old" id="old"></div><button class="goal" id="goal" aria-label="Show the winning shapes"><div id="pic"></div><small id="picn"></small></button></section>
+  <div class="say" id="say" role="status" hidden></div>
+  <div class="card" id="card" hidden></div>
+  <button class="btn go shout" id="shout" hidden>BINGO!</button>
+  <div class="crowd" id="crowd" hidden></div>
+  <div class="stamps" id="stamps" role="group" aria-label="Pick your stamp" hidden></div>
+  <div class="foot" id="foot" hidden><span id="who"></span><button id="stampb" aria-expanded="false">Stamp</button><button id="all">All numbers</button></div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="over" id="over" role="dialog" aria-label="You got bingo" hidden><h2>BINGO!</h2><p id="overp"></p><button class="btn" id="overx">Back to my card</button></div>
+<div id="lost" role="status">Reconnecting. Your card is saved.</div>
+<script type="module" src="/play.js"></script>
+</body>
+</html>

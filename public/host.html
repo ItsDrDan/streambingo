@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3f37">
+<meta name="robots" content="noindex">
+<title>Host bingo</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/finalexam/assets/qrcode.js" defer></script>
+</head>
+<body>
+<main class="host" id="host" hidden>
+  <header><h1 id="title"></h1><div class="row"><span class="quiet" id="count"></span><button class="btn" id="new">New game, new cards</button></div></header>
+  <div>
+    <section class="stage"><div id="ball"></div><div class="do"><div id="won" class="winbox" role="status" hidden></div><button class="btn go" id="main"></button><button class="btn" id="keep" hidden>Keep playing the same shape</button><p class="quiet" id="tip"></p></div></section>
+    <section class="row"><span>Call numbers</span><span class="seg" id="auto"></span><button class="btn" id="voice" aria-pressed="false">Read aloud: off</button></section>
+    <section><div class="board" id="board"></div></section>
+    <section class="box"><h2>Winning shapes</h2><p class="quiet" id="pathelp"></p><div class="pats" id="pats"></div>
+      <div id="custom" hidden style="margin-top:12px"><p class="quiet" style="margin-bottom:8px">Tap squares to draw your shape.</p><div class="drawgrid" id="grid"></div></div></section>
+  </div>
+  <div>
+    <section><h2>Invite viewers</h2><div class="share"><div class="qr" id="qr"></div><div><p class="link" id="link"></p><div class="row" style="margin-top:8px"><button class="btn go" id="copychat">Copy chat message</button><button class="btn" id="copylink">Copy link</button></div></div></div></section>
+    <section class="box"><h2>On stream</h2><p class="quiet">Add either link in OBS as a Browser source.</p><div class="row" style="margin-top:8px"><button class="btn" id="copyshow">Copy full screen (1920 × 1080)</button><button class="btn" id="copybar">Copy bottom bar (1920 × 240)</button><a id="openshow" target="_blank" rel="noopener">Open it</a></div></section>
+    <section class="box"><h2>Look</h2><span class="seg" id="look"></span></section>
+    <section class="box"><h2>Marking cards</h2><span class="seg" id="mode"></span><p class="quiet" id="modetip" style="margin-top:8px"></p></section>
+    <section class="box"><h2 id="ph">Players</h2><ul class="people" id="people"></ul></section>
+    <section class="box"><h2>Host from another device</h2><p class="quiet">Anyone with this link can run your game. Save it somewhere private.</p><button class="btn" id="copykey" style="margin-top:8px">Copy private host link</button></section>
+  </div>
+</main>
+<p id="msg" style="padding:24px" hidden></p>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="lost" role="status">Reconnecting to the room</div>
+<script type="module" src="/host.js"></script>
+</body>
+</html>

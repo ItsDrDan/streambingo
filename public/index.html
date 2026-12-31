@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3f37">
+<meta name="robots" content="noindex">
+<title>Stream Bingo</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="home">
+  <div><h1 aria-label="Stream Bingo">Stream<br><span class="lB">B</span><span class="lI">I</span><span class="lN">N</span><span class="lG">G</span><span class="lO">O</span></h1></div>
+  <div class="two">
+    <form id="join"><h2>Play</h2><p class="quiet">Type the room name shown on the stream.</p>
+      <input class="field" id="code" aria-label="Room name" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Room name" maxlength="25" required>
+      <button class="btn go">Get my card</button></form>
+    <form id="make"><h2>Host</h2><p class="quiet">Use your channel name, and your viewers get the same link every stream.</p>
+      <input class="field" id="want" aria-label="Your room name" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Your channel name" maxlength="25" required>
+      <button class="btn">Make my room</button><p class="err" id="err" role="alert"></p></form>
+  </div>
+</main>
+<script type="module">
+import { $, store } from './ui.js';
+const clean = v => v.trim().toLowerCase().replace(/^@/, '');
+$('#join').onsubmit = e => { e.preventDefault(); const c = clean($('#code').value); if (/^[a-z0-9_]{3,25}$/.test(c)) location.href = '/' + c; else $('#code').select(); };
+$('#make').onsubmit = async e => {
+  e.preventDefault(); const code = clean($('#want').value); $('#err').textContent = '';
+  if (store.get('host.' + code)) return location.href = '/host#' + code;
+  try { const r = await (await fetch('/api/new', { method: 'POST', body: JSON.stringify({ code }) })).json(); if (r.error) return $('#err').textContent = r.error; store.set('host.' + r.code, r.key); location.href = '/host#' + r.code; }
+  catch { $('#err').textContent = 'Could not reach the server. Try again.'; }
+};
+</script>
+</body>
+</html>

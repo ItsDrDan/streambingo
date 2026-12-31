@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3f37">
+<meta name="robots" content="noindex">
+<title>Bingo on stream</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>if(new URLSearchParams(location.search).has('bar'))document.documentElement.classList.add('bar')</script>
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/finalexam/assets/qrcode.js" defer></script>
+</head>
+<body>
+<main class="show">
+  <div class="left"><div id="ball"></div><div class="old" id="old"></div></div>
+  <div class="mid"><div class="board" id="board"></div></div>
+  <div class="right"><div class="pic" id="pic"></div><h2 id="goal"></h2><div id="how"></div><div class="qr" id="qr"></div><div>Play at<div class="link" id="link"></div></div></div>
+  <div class="gum" id="gum" aria-hidden="true"><i class="head"></i><i class="tum"></i><i class="bum"></i><span id="gumt"></span></div>
+  <div class="tick" role="status"><span id="t1"></span><span id="t2"></span></div>
+  <div class="over" id="over" hidden><h2>BINGO!</h2><p id="overp"></p></div>
+</main>
+<script type="module" src="/show.js"></script>
+</body>
+</html>
